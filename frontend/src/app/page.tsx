@@ -102,7 +102,7 @@ export default function Home() {
                 <div className="p-4 sm:p-6 text-left font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto bg-[#050507] text-neutral-300 whitespace-pre-wrap break-all md:break-normal">
                   <span className="text-[#a78bfa]">fetch</span>
                   <span>(</span>
-                  <span className="text-[#34d399]">&apos;https://mock.praveenai.tech/mock/my-app/api/products&apos;</span>
+                  <span className="text-[#34d399]">&apos;https://mock.praveenx.dev/mock/my-app/api/products&apos;</span>
                   <span>, &#123;</span>
                   <br />
                   <span className="pl-4">headers: &#123;</span>

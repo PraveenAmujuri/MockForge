@@ -88,12 +88,12 @@ export function Footer() {
             <span>&copy; {new Date().getFullYear()} MockForge &middot; Built for developers.</span>
             <span className="hidden sm:inline mx-0.5">&middot;</span>
             <a 
-              href="https://praveenai.tech" 
+              href="https://praveenx.dev" 
               target="_blank" 
               rel="noopener noreferrer"
               className="hover:text-neutral-300 underline underline-offset-2 transition-colors block sm:inline w-full sm:w-auto mt-1 sm:mt-0"
             >
-              praveenai.tech
+              praveenx.dev
             </a>
           </div>
         </div>
