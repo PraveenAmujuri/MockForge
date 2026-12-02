@@ -5,12 +5,26 @@ import { ValidationPipe } from '@nestjs/common';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  const allowedOrigins = new Set(
+    [
+      'https://mock.praveenx.dev',
+      'http://localhost:3000',
+      'http://127.0.0.1:3000',
+      process.env.FRONTEND_URL,
+    ].filter((origin): origin is string => Boolean(origin)),
+  );
+
   app.enableCors({
     origin: (requestOrigin: string | undefined, callback: (err: Error | null, origin?: any) => void) => {
-      // Return true to dynamically mirror the request origin, satisfying browser credentials policy
-      callback(null, true);
+      // Allow requests with no origin (curl, server-to-server, mobile) or explicitly allowed origins
+      if (!requestOrigin || allowedOrigins.has(requestOrigin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`Origin ${requestOrigin} not allowed by CORS`), false);
+      }
     },
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-API-Key', 'Accept'],
     credentials: true,
   });
 
